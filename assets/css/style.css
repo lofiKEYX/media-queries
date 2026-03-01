@@ -1,0 +1,338 @@
+:root {
+    --primary-color: #0056b3;
+    --hover-color: #004494;
+    --footer-color: #002b5e;
+    --bg-color: #ffffff;
+    --filter-bg: #e0e0e0;
+    --text-color: #333333;
+    --card-border: #dddddd;
+    --font-family: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+}
+
+.grid-container {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+        "nav"
+        "filter"
+        "main"
+        "footer";
+}
+
+.navbar {
+    grid-area: nav;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.hamburger {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: none;
+    list-style: none;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.nav-links.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+.filter {
+    grid-area: filter;
+    background-color: var(--filter-bg);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filter-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.filter-content span {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.select-wrapper {
+    width: 100%;
+}
+
+.custom-select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    font-family: inherit;
+    color: #333;
+}
+
+.products {
+    grid-area: main;
+    padding: 2rem 1rem;
+    background-color: #fafafa;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 1rem;
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.card-body {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.card-body h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--hover-color);
+}
+
+.pagination {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.pagination a {
+    text-decoration: none;
+    color: var(--primary-color);
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    background-color: white;
+    transition: all 0.2s;
+}
+
+.pagination a.active,
+.pagination a:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.footer {
+    grid-area: footer;
+    background-color: var(--footer-color);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    gap: 0.5rem;
+}
+
+.socials {
+    display: flex;
+    gap: 1rem;
+    font-size: 1.5rem;
+}
+
+.socials a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.socials a:hover {
+    opacity: 0.8;
+}
+
+.footer p {
+    font-size: 0.85rem;
+}
+
+@media (min-width: 576px) {
+    .grid-container {
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "nav nav"
+            "filter main"
+            "footer footer";
+    }
+
+    .hamburger {
+        display: none;
+    }
+
+    .nav-links,
+    .nav-links.active {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        margin-top: 0;
+        gap: 1.5rem;
+        padding: 0 1rem;
+    }
+
+    .filter {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 2rem 1rem;
+    }
+
+    .filter-content {
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .card {
+        width: 45%;
+        max-width: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .grid-container {
+        grid-template-columns: 220px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "nav filter"
+            "nav main"
+            "footer main";
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 2rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 2rem;
+        gap: 1.5rem;
+        padding: 0;
+    }
+
+    .footer {
+        padding: 2rem;
+        gap: 1rem;
+    }
+
+    .filter {
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .filter-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        max-width: 600px;
+        gap: 1rem;
+    }
+
+    .filter-content span {
+        white-space: nowrap;
+    }
+
+    .select-wrapper {
+        width: auto;
+        min-width: 200px;
+    }
+
+    .card {
+        width: 22%;
+    }
+}
